@@ -4,7 +4,7 @@ function createFilmCard(film) {
   const season = String(film.season).padStart(2, "0");
   const episode = String(film.number).padStart(2, "0");
 
-  card.querySelector("h3").textContent = `${film.name} - ${season}${episode}`;
+  card.querySelector("h3").textContent = `${film.name} - S${season}E${episode}`;
 
   card.querySelector("img").src = film.image.medium;
   card.querySelector("img").alt = film.name;
