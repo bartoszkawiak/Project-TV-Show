@@ -13,13 +13,28 @@ function createFilmCard(film) {
   return card;
 }
 
+function searchEpisode(episodeList) {
+  const inputSearchBar = document.getElementById("q");
+  inputSearchBar.addEventListener("input", () => {
+    const inputValue = inputSearchBar.value.toLowerCase();
+    const filteredEpisodes = episodeList.filter((film) => {
+      return film.name.toLowerCase().includes(inputValue);
+    });
+    makePageForEpisodes(filteredEpisodes);
+  });
+}
+
 function setup() {
   const allEpisodes = getAllEpisodes();
   makePageForEpisodes(allEpisodes);
+  searchEpisode(allEpisodes);
 }
 
 function makePageForEpisodes(episodeList) {
   const rootElem = document.getElementById("root");
+  const episodeCount = document.getElementById("episode-count");
+  episodeCount.textContent = `Displaying ${episodeList.length}/73 episodes.`;
+  rootElem.innerHTML = "";
   episodeList.forEach((film) => {
     const card = createFilmCard(film);
     rootElem.appendChild(card);

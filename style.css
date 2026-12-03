@@ -7,6 +7,39 @@
   gap: 20px;
   background-color: rgba(214, 200, 180, 1);
 }
+header p {
+  font-style: italic;
+  font-size: 1em;
+  margin-left: 20px;
+  color: #f5e6c8;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #5c4033;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+}
+#q {
+  background-color: #f5efe6;
+  color: #382c24;
+  border: 2px solid #a58b70;
+  border-radius: 10px;
+  padding: 12px 20px;
+  width: 350px;
+  max-width: 100%;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+#q:focus {
+  outline: 2px solid #d6c8d4;
+  box-shadow: 0 0 8px rgba(245, 230, 200, 0.5);
+}
+
 .film-card h3 {
   border: 2px solid rgba(165, 139, 112, 1);
   border-radius: 20px;
