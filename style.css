@@ -7,10 +7,10 @@
   gap: 20px;
   background-color: rgba(214, 200, 180, 1);
 }
+
 header p {
   font-style: italic;
   font-size: 1em;
-  margin-left: 20px;
   color: #f5e6c8;
 }
 
@@ -23,8 +23,15 @@ header {
   border-radius: 10px;
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
 }
-#q {
+#episode-selector {
+  cursor: pointer;
+}
+#q,
+#episode-selector {
   background-color: #f5efe6;
   color: #382c24;
   border: 2px solid #a58b70;
