@@ -5,6 +5,7 @@ function createFilmCard(film) {
   const episode = String(film.number).padStart(2, "0");
 
   card.querySelector("h3").textContent = `${film.name} - S${season}E${episode}`;
+  card.querySelector("p").textContent = `Runtime: ${film.runtime} min`;
 
   card.querySelector("img").src = film.image.medium;
   card.querySelector("img").alt = film.name;
@@ -18,7 +19,7 @@ function selectEpisode(episodeList) {
   episodeList.forEach((film) => {
     const option = document.createElement("option");
     const season = String(film.season).padStart(2, "0");
-    const episode = String(film.episode).padStart(2, "0");
+    const episode = String(film.number).padStart(2, "0");
 
     option.textContent = `S${season}E${episode} - ${film.name}`;
     option.value = film.id;
@@ -49,11 +50,23 @@ function searchEpisode(episodeList) {
   });
 }
 
-function setup() {
-  const allEpisodes = getAllEpisodes();
-  makePageForEpisodes(allEpisodes);
-  searchEpisode(allEpisodes);
-  selectEpisode(allEpisodes);
+async function setup() {
+  const rootElm = document.getElementById("root");
+  rootElm.textContent = "Loading Episodes...";
+
+  try {
+    const response = await fetch("https://api.tvmaze.com/shows/82/episodes");
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+    const allEpisodes = await response.json();
+    makePageForEpisodes(allEpisodes);
+    searchEpisode(allEpisodes);
+    selectEpisode(allEpisodes);
+  } catch {
+    rootElm.textContent = `Unable to load episodes. Please refresh the page.`;
+    console.error(error);
+  }
 }
 
 function makePageForEpisodes(episodeList) {
