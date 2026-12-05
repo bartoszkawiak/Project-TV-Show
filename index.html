@@ -10,7 +10,7 @@
 
   <body>
     <header>
-      <label>
+      <label for="episode-selector" aria-label="select-episode">
         <select id="episode-selector">
           <option value="all">All episodes</option>
         </select>
@@ -20,19 +20,21 @@
       </label>
       <p id="episode-count"></p>
     </header>
-    <div id="root"></div>
+    <main>
+      <div id="root"></div>
 
-    <template id="film-template">
-      <article class="film-card">
-        <h3></h3>
-        <p></p>
-        <img />
-        <div class="summary"></div>
-      </article>
-    </template>
+      <template id="film-template">
+        <article class="film-card">
+          <h3></h3>
+          <p></p>
+          <img />
+          <div class="summary"></div>
+        </article>
+      </template>
 
-    <!-- Loads YOUR javascript code -->
-    <script src="script.js"></script>
+      <!-- Loads YOUR javascript code -->
+      <script src="script.js"></script>
+    </main>
 
     <footer>
       <p>

@@ -13,6 +13,17 @@ function createFilmCard(film) {
   card.querySelector(".summary").innerHTML = film.summary;
   return card;
 }
+function makePageForEpisodes(episodeList) {
+  const rootElem = document.getElementById("root");
+  const episodeCount = document.getElementById("episode-count");
+  episodeCount.textContent = `Displaying ${episodeList.length}/73 episodes.`;
+  rootElem.innerHTML = "";
+  episodeList.forEach((film) => {
+    const card = createFilmCard(film);
+    rootElem.appendChild(card);
+  });
+}
+
 function selectEpisode(episodeList) {
   const select = document.getElementById("episode-selector");
 
@@ -67,17 +78,6 @@ async function setup() {
     rootElm.textContent = `Unable to load episodes. Please refresh the page.`;
     console.error(error);
   }
-}
-
-function makePageForEpisodes(episodeList) {
-  const rootElem = document.getElementById("root");
-  const episodeCount = document.getElementById("episode-count");
-  episodeCount.textContent = `Displaying ${episodeList.length}/73 episodes.`;
-  rootElem.innerHTML = "";
-  episodeList.forEach((film) => {
-    const card = createFilmCard(film);
-    rootElem.appendChild(card);
-  });
 }
 
 window.onload = setup;
