@@ -1,29 +1,26 @@
+import { selectEpisode } from "./selectEpisodeFeature.js";
+import { searchEpisode } from "./searchEpisodeFeature.js";
+import { makePageForEpisodes } from "./createFilmCard.js";
+import { createFilmCard } from "./createFilmCard.js";
+
+export async function setup() {
+  const rootElm = document.getElementById("root");
+  rootElm.textContent = "Loading Episodes...";
+
+  try {
+    const response = await fetch("https://api.tvmaze.com/shows/82/episodes");
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+    const allEpisodes = await response.json();
+    makePageForEpisodes(allEpisodes);
+    searchEpisode(allEpisodes);
+    selectEpisode(allEpisodes);
+  } catch {
+    rootElm.textContent = `Unable to load episodes. Please refresh the page.`;
+    console.error(error);
+  }
+}
 //You can edit ALL of the code here
-function createFilmCard(film) {
-  const card = document.getElementById("film-template").content.cloneNode(true);
-  const season = String(film.season).padStart(2, "0");
-  const episode = String(film.number).padStart(2, "0");
-
-  card.querySelector("h3").textContent = `${film.name} - ${season}${episode}`;
-
-  card.querySelector("img").src = film.image.medium;
-  card.querySelector("img").alt = film.name;
-
-  card.querySelector(".summary").innerHTML = film.summary;
-  return card;
-}
-
-function setup() {
-  const allEpisodes = getAllEpisodes();
-  makePageForEpisodes(allEpisodes);
-}
-
-function makePageForEpisodes(episodeList) {
-  const rootElem = document.getElementById("root");
-  episodeList.forEach((film) => {
-    const card = createFilmCard(film);
-    rootElem.appendChild(card);
-  });
-}
 
 window.onload = setup;
