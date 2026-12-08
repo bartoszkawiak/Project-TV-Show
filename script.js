@@ -16,7 +16,7 @@ export async function setup() {
     makePageForEpisodes(allEpisodes);
     searchEpisode(allEpisodes);
     selectEpisode(allEpisodes);
-  } catch {
+  } catch (error) {
     rootElm.textContent = `Unable to load episodes. Please refresh the page.`;
     console.error(error);
   }
