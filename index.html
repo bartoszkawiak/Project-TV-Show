@@ -10,6 +10,11 @@
 
   <body>
     <header>
+      <label for="show-selector">
+        <select id="show-selector">
+          <option value="">All TV shows</option>
+        </select>
+      </label>
       <label for="episode-selector" aria-label="select-episode">
         <select id="episode-selector">
           <option value="all">All episodes</option>
@@ -22,6 +27,17 @@
     </header>
     <main>
       <div id="root"></div>
+
+      <template id="show-template">
+        <article class="film-card">
+          <h3></h3>
+          <img />
+          <p class="genres"></p>
+          <p class="rating"></p>
+          <div class="summary"></div>
+          <button type="button">View Episodes</button>
+        </article>
+      </template>
 
       <template id="film-template">
         <article class="film-card">
