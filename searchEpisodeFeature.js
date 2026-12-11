@@ -2,11 +2,11 @@ import { makePageForEpisodes } from "./createFilmCard.js";
 
 export function searchEpisode(episodeList) {
   const inputSearchBar = document.getElementById("q");
-  inputSearchBar.addEventListener("input", () => {
+  inputSearchBar.oninput = () => {
     const inputValue = inputSearchBar.value.toLowerCase();
     const filteredEpisodes = episodeList.filter((film) => {
       return film.name.toLowerCase().includes(inputValue);
     });
-    makePageForEpisodes(filteredEpisodes);
-  });
+    makePageForEpisodes(filteredEpisodes, episodeList.length);
+  };
 }

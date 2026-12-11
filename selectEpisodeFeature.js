@@ -16,12 +16,12 @@ export function selectEpisode(episodeList) {
     const selectedValue = select.value;
 
     if (selectedValue === "all") {
-      makePageForEpisodes(episodeList);
+      makePageForEpisodes(episodeList, episodeList.length);
     } else {
       const filteredEpisodes = episodeList.filter((film) => {
         return String(film.id) === selectedValue;
       });
-      makePageForEpisodes(filteredEpisodes);
+      makePageForEpisodes(filteredEpisodes, episodeList.length);
     }
   };
 }

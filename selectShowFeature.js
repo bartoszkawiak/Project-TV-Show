@@ -22,7 +22,7 @@ export function selectShow(showList) {
       throw new Error(`HTTP error: ${response.status}`);
     }
     const episodes = await response.json();
-    makePageForEpisodes(episodes);
+    makePageForEpisodes(episodes, episodes.length);
     searchEpisode(episodes);
     selectEpisode(episodes);
   });
