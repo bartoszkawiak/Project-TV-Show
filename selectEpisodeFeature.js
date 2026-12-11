@@ -1,6 +1,7 @@
 import { makePageForEpisodes } from "./createFilmCard.js";
 export function selectEpisode(episodeList) {
   const select = document.getElementById("episode-selector");
+  select.innerHTML = '<option value="all">All episodes</option>';
 
   episodeList.forEach((film) => {
     const option = document.createElement("option");
@@ -11,7 +12,7 @@ export function selectEpisode(episodeList) {
     option.value = film.id;
     select.appendChild(option);
   });
-  select.oninput("change", () => {
+  select.onchange = () => {
     const selectedValue = select.value;
 
     if (selectedValue === "all") {
@@ -22,5 +23,5 @@ export function selectEpisode(episodeList) {
       });
       makePageForEpisodes(filteredEpisodes);
     }
-  });
+  };
 }
