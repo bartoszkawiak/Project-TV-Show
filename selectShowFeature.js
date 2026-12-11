@@ -1,6 +1,7 @@
 import { makePageForEpisodes } from "./createFilmCard.js";
 import { searchEpisode } from "./searchEpisodeFeature.js";
 import { selectEpisode } from "./selectEpisodeFeature.js";
+const episodeCache = new Map();
 
 export function selectShow(showList) {
   const select = document.getElementById("show-selector");
@@ -16,12 +17,22 @@ export function selectShow(showList) {
   select.addEventListener("change", async () => {
     const selectedValue = select.value;
     const url = `https://api.tvmaze.com/shows/${selectedValue}/episodes`;
-    const response = await fetch(url);
 
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
+    let episodes;
+
+    if (episodeCache.has(url)) {
+      episodes = episodeCache.get(url);
+    } else {
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+
+      episodes = await response.json();
+      episodeCache.set(url, episodes);
     }
-    const episodes = await response.json();
+
     makePageForEpisodes(episodes, episodes.length);
     searchEpisode(episodes);
     selectEpisode(episodes);
