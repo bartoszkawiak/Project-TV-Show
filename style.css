@@ -27,11 +27,13 @@ header {
   flex-wrap: wrap;
   gap: 20px;
 }
-#episode-selector {
+#episode-selector,
+#show-selector {
   cursor: pointer;
 }
 #q,
-#episode-selector {
+#episode-selector,
+#show-selector {
   background-color: #f5efe6;
   color: #382c24;
   border: 2px solid #a58b70;
