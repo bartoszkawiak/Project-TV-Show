@@ -23,5 +23,6 @@ export function selectShow(showList) {
     }
     const episodes = await response.json();
     makePageForEpisodes(episodes);
+    searchEpisode(episodes);
   });
 }

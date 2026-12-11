@@ -11,7 +11,7 @@ export function selectEpisode(episodeList) {
     option.value = film.id;
     select.appendChild(option);
   });
-  select.addEventListener("change", () => {
+  select.oninput("change", () => {
     const selectedValue = select.value;
 
     if (selectedValue === "all") {
