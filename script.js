@@ -9,7 +9,7 @@ export async function setup() {
   rootElm.textContent = "Loading Episodes...";
 
   try {
-    const response = await fetch("https://api.tvmaze.com");
+    const response = await fetch("https://api.tvmaze.com/shows");
     if (!response.ok) {
       throw new Error(`HTTP error: ${response.status}`);
     }
@@ -18,6 +18,7 @@ export async function setup() {
     allShows.sort((a, b) =>
       a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
     );
+    selectShow(allShows);
   } catch (error) {
     rootElm.textContent = `Unable to load episodes. Please refresh the page.`;
     console.error(error);
